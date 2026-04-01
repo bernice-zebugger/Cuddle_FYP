@@ -1,0 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Quicksand:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Original Theme (Lush Ruby Red Bg, White Cards, Creme/Red Text, Gold Fireflies) */
+  --theme-bg: linear-gradient(135deg, #800020 0%, #400010 100%);
+  --theme-card: rgba(255, 255, 255, 0.95);
+  --theme-text-main: #1a1a2e;
+  --theme-text-royal: #800020; /* Red */
+  --theme-border: rgba(212, 175, 55, 0.5);
+  --theme-accent: #800020;
+  --theme-input: rgba(250, 250, 250, 0.95);
+  --theme-bg-contrast: #fffdd0; /* Creme */
+  
+  /* Glowing Colors */
+  --theme-glow-main: rgba(212, 175, 55, 0.9); /* Gold */
+  --theme-glow-sub: rgba(128, 0, 32, 0.9); /* Maroon */
+
+  /* Glorious Firefly Dots */
+  --theme-firefly: #ffd700; /* Gold */
+  --theme-firefly-core: #ffffff;
+}
+
+[data-theme="araminta"] {
+  /* Araminta (Pitch Black, Dark Cards, White/Purple Text, Silver Fireflies) */
+  --theme-bg: #000000;
+  --theme-card: rgba(15, 15, 15, 0.85);
+  --theme-text-main: #ffffff;
+  --theme-text-royal: #b05ede; /* Bright Purple */
+  --theme-border: rgba(192, 192, 192, 0.4);
+  --theme-accent: #2a2a35;
+  --theme-input: rgba(20, 20, 25, 0.9);
+  --theme-bg-contrast: #ffffff;
+
+  /* Glowing Colors */
+  --theme-glow-main: rgba(212, 175, 55, 0.8); /* Gold */
+  --theme-glow-sub: rgba(153, 50, 204, 0.6); /* Purple */
+
+  /* Glorious Firefly Dots */
+  --theme-firefly: #ffffff; /* White */
+  --theme-firefly-core: #ffffff;
+}
+
+[data-theme="bridgerton"] {
+  /* Bridgerton (Moving Pastel Blue & Purple bg, Pink texts, Vibrant Pink Fireflies) */
+  --theme-bg: linear-gradient(135deg, #e0ebff 0%, #ecd9ff 50%, #e0ebff 100%);
+  --theme-card: rgba(255, 255, 255, 0.95);
+  --theme-text-main: #d1115b; /* Deep Pink */
+  --theme-text-royal: #ff1493; /* Hot Pink */
+  --theme-border: rgba(255, 105, 180, 0.4);
+  --theme-accent: #ffb6c1;
+  --theme-input: rgba(255, 240, 245, 0.95);
+  --theme-bg-contrast: #ff1493; /* Hot Pink */
+
+  /* Glowing Colors */
+  --theme-glow-main: rgba(255, 105, 180, 0.8); /* Pink Glow */
+  --theme-glow-sub: rgba(255, 192, 203, 0.9); /* Lighter Pink Glow */
+
+  /* Glorious Firefly Dots */
+  --theme-firefly: #ff69b4; /* Vibrant Hot Pink */
+  --theme-firefly-core: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  color: var(--theme-text-main);
+  background: var(--theme-bg);
+  background-size: 300% 300%;
+  animation: gradient-shift 20s ease infinite;
+  min-height: 100vh;
+  transition: background 1.5s ease-in-out, color 1.5s ease-in-out;
+  overflow-x: hidden;
+}
+
+/* MASSIVE GRAND ENTRANCE MAGIC GRADIENT ATTACK */
+body::before {
+  content: '';
+  position: fixed;
+  inset: -100vw;
+  background: conic-gradient(from 0deg at 50% 50%, var(--theme-text-royal), var(--theme-bg), var(--theme-text-royal), var(--theme-bg), var(--theme-text-royal));
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 1;
+  animation: grand-attack 3s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+}
+@keyframes grand-attack {
+  0% { transform: scale(0.5) rotate(0deg); opacity: 1; filter: blur(30px) saturate(4) brightness(2); }
+  45% { transform: scale(2) rotate(180deg); opacity: 1; filter: blur(80px) saturate(3) brightness(1.5); }
+  100% { transform: scale(5) rotate(360deg); opacity: 0; filter: blur(150px) saturate(1) brightness(1); }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', serif;
+}
+
+/* DRAMATIC PAGE LOAD ANIMATION */
+@keyframes slide-up-fade {
+  0% { opacity: 0; transform: translateY(30px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.dynamic-bg { background: transparent !important; transition: background 1s ease; }
+.dynamic-text-main { color: var(--theme-text-main) !important; transition: color 1.5s ease; }
+.dynamic-text-royal { color: var(--theme-text-royal) !important; transition: color 1.5s ease; }
+
+.dynamic-card { 
+  background: var(--theme-card) !important; 
+  border: 1px solid var(--theme-border) !important; 
+  color: var(--theme-text-main) !important; 
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+  position: relative;
+  overflow: visible; 
+  animation: slide-up-fade 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0; 
+  box-shadow: 0 8px 32px rgba(0,0,0,0.05);
+  backdrop-filter: blur(10px);
+}
+
+.dynamic-card:hover {
+  box-shadow: 0 15px 45px rgba(0,0,0,0.2);
+  border-color: var(--theme-text-royal) !important;
+}
+
+/* BUTTON HOVER GLOWS */
+button, a, .dynamic-card {
+  transition: all 0.4s ease-in-out !important;
+}
+
+button:not(:disabled):hover, a.btn-primary:hover {
+  box-shadow: 0 0 50px 10px var(--theme-glow-main) !important;
+  transform: translateY(-2px);
+  filter: brightness(1.15);
+  z-index: 10;
+}
+
+button[style*="transparent"]:not(:disabled):hover, button[style*="background: white"]:not(:disabled):hover, button[style*="background: 'transparent'"]:not(:disabled):hover {
+  box-shadow: 0 0 35px 8px var(--theme-glow-sub) !important;
+}
+
+/* GLORIOUS FIREFLY DOTS */
+.sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--theme-firefly-core);
+  box-shadow: 0 0 15px 5px var(--theme-firefly); /* Intense Base Glow */
+  opacity: 0;
+  animation: firefly-twinkle var(--duration, 4s) infinite ease-in-out alternate;
+  transition: box-shadow 1.5s ease;
+  pointer-events: none;
+}
+
+@keyframes firefly-twinkle {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.8); box-shadow: 0 0 15px 5px var(--theme-firefly); }
+  50% { 
+    opacity: 1; 
+    transform: translate(var(--tx1, 20px), var(--ty1, -15px)) scale(1.4); 
+    box-shadow: 0 0 70px 30px var(--theme-firefly), 0 0 25px 12px var(--theme-firefly-core); 
+  }
+  100% { 
+    opacity: 0; 
+    transform: translate(var(--tx2, -10px), var(--ty2, 25px)) scale(0.8); 
+    box-shadow: 0 0 15px 5px var(--theme-firefly); 
+  }
+}
+
+/* WELCOME BANNER HEAVY MAGIC */
+.welcome-banner { transition: all 0.5s cubic-bezier(0.1, 0.8, 0.2, 1) !important; }
+.welcome-banner:hover {
+  box-shadow: 0 0 350px 100px var(--theme-glow-main) !important;
+  transform: scale(1.05) translateY(-10px);
+  filter: brightness(1.25) contrast(1.1);
+  border-color: transparent !important; 
+  z-index: 100;
+}
+
+/* Rich Text Content Formatting Support */
+.rich-text-content b { font-weight: 800; color: var(--theme-text-royal); transition: color 1.5s ease; }
+.rich-text-content i { font-style: italic; }
+.rich-text-content u { text-decoration: underline; text-decoration-color: var(--theme-text-royal); }
+.rich-text-content s { text-decoration: line-through; opacity: 0.7; }
